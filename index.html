@@ -10,28 +10,25 @@
 </head>
 <body>
 
-  <!-- Decoración flotante de fondo (global) -->
-  <div class="decor-layer" aria-hidden="true" id="decorLayer"></div>
-
   <!-- ============================================================ -->
-  <!-- 1. PANTALLA DE BIENVENIDA -->
+  <!-- PANTALLA DE BIENVENIDA -->
   <!-- ============================================================ -->
   <section id="bienvenida" class="pantalla-bienvenida">
     <div class="bienvenida-decor" aria-hidden="true">
       <img src="assets/decor/nube.svg" class="flot flot-1" alt="">
-      <img src="assets/decor/arcoiris.svg" class="flot flot-2" alt="">
-      <img src="assets/decor/estrella.svg" class="flot flot-3" alt="">
-      <img src="assets/decor/osito.svg" class="flot flot-4" alt="">
-      <img src="assets/decor/luna.svg" class="flot flot-5" alt="">
+      <img src="assets/decor/estrella.svg" class="flot flot-2" alt="">
+      <img src="assets/decor/arcoiris.svg" class="flot flot-3" alt="">
+      <img src="assets/decor/luna.svg" class="flot flot-4" alt="">
+      <img src="assets/decor/osito.svg" class="flot flot-5" alt="">
     </div>
 
     <div class="tarjeta-bienvenida">
-      <span class="kicker">Mi Primer Link</span>
+      <span class="kicker" id="bienvenidaKicker">Mi Primer Link</span>
       <h1 id="bienvenidaTitulo">Mi Primer Link</h1>
       <p class="subtitulo" id="bienvenidaSubtitulo">La primera mini app de su historia.</p>
       <p class="frase-marca" id="bienvenidaFrase">Lo tierno también puede vivir en un link.</p>
 
-      <button class="btn btn-primario" id="btnAbrirHistoria">
+      <button class="btn btn-primario" id="btnAbrirHistoria" type="button">
         <img src="assets/decor/sobre-carta.svg" alt="">
         <span>Abrir mi historia</span>
       </button>
@@ -54,154 +51,111 @@
 
   <main id="appContenido" class="oculto">
 
-    <!-- ============================================================ -->
-    <!-- 2. HERO / PORTADA -->
-    <!-- ============================================================ -->
-    <section class="hero" id="hero">
-      <div class="hero-decor" aria-hidden="true">
-        <img src="assets/decor/arcoiris.svg" class="flot flot-1" alt="">
-        <img src="assets/decor/nube.svg" class="flot flot-2" alt="">
-        <img src="assets/decor/estrella.svg" class="flot flot-3" alt="">
-        <img src="assets/decor/luna.svg" class="flot flot-4" alt="">
-      </div>
+  <!-- ============================================================ -->
+  <!-- 1. PORTADA PRINCIPAL -->
+  <!-- ============================================================ -->
+  <section class="hero" id="portada">
+    <div class="hero-decor" aria-hidden="true">
+      <img src="assets/decor/arcoiris.svg" class="flot flot-1" alt="">
+      <img src="assets/decor/nube.svg" class="flot flot-2" alt="">
+      <img src="assets/decor/estrella.svg" class="flot flot-3" alt="">
+    </div>
 
-      <div class="hero-grid">
-        <div class="hero-texto">
-          <span class="kicker" id="heroKicker">Mi Primer Link</span>
-          <h2 id="heroTitulo">Mi Primer Link</h2>
-          <p id="heroTexto">Un ratito de amor, guardado para siempre en un link.</p>
-          <div class="hero-botones">
-            <a href="#historia" class="btn btn-primario">
-              <img src="assets/decor/sobre-carta.svg" alt="">
-              <span>Abrir mi historia</span>
-            </a>
-            <button class="btn btn-secundario" id="btnMusicaHero" type="button">
-              <img src="assets/decor/estrella.svg" alt="">
-              <span id="txtMusicaHero">Escuchar música</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="hero-imagen-wrap">
-          <div class="hero-imagen" id="heroImagenContenedor"></div>
-          <img src="assets/decor/osito.svg" class="hero-osito" alt="">
+    <div class="hero-grid">
+      <div class="hero-texto">
+        <span class="kicker" id="heroKicker">Mi Primer Link</span>
+        <h1 id="heroTitulo">Mi Primer Link</h1>
+        <p id="heroTexto">Un ratito de amor, guardado para siempre en un link.</p>
+        <div class="hero-botones">
+          <a href="#nacimiento" class="btn btn-primario">
+            <img src="assets/decor/sobre-carta.svg" alt="">
+            <span>Abrir mi historia</span>
+          </a>
+          <button class="btn btn-secundario" id="btnMusicaHero" type="button">
+            <img src="assets/decor/estrella.svg" alt="">
+            <span id="txtMusicaHero">Escuchar música</span>
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- ============================================================ -->
-    <!-- 3. MENÚ DE SECCIONES -->
-    <!-- ============================================================ -->
-    <nav class="menu-secciones" id="menuSecciones" aria-label="Secciones de la historia"></nav>
-
-    <!-- ============================================================ -->
-    <!-- 4. SU HISTORIA, CONTADA CON AMOR -->
-    <!-- ============================================================ -->
-    <section class="seccion" id="historia">
-      <header class="seccion-header">
-        <img src="assets/decor/corazon.svg" class="seccion-icono" alt="">
-        <h2 id="historiaTitulo">Su historia, contada con amor</h2>
-        <p id="historiaTexto">Cada foto es un instante que ya es para siempre.</p>
-      </header>
-      <div class="grid-destacadas" id="gridDestacadas"></div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- 5. SESIÓN NEWBORN -->
-    <!-- ============================================================ -->
-    <section class="seccion seccion-alterna" id="newborn">
-      <header class="seccion-header">
-        <img src="assets/decor/camara.svg" class="seccion-icono" alt="">
-        <h2 id="newbornTitulo">Sesión Newborn</h2>
-        <p id="newbornTexto">Los primeros retratos profesionales de su vida.</p>
-      </header>
-      <div class="grid-fotos" id="gridNewborn"></div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- 6. MOMENTOS DE CASA -->
-    <!-- ============================================================ -->
-    <section class="seccion" id="casa">
-      <header class="seccion-header">
-        <img src="assets/decor/casita.svg" class="seccion-icono" alt="">
-        <h2 id="casaTitulo">Momentos de casa</h2>
-        <p id="casaTexto">Los pequeños instantes del día a día, en familia.</p>
-      </header>
-      <div class="grid-fotos" id="gridCasa"></div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- 7. DETALLES DE NACIMIENTO -->
-    <!-- ============================================================ -->
-    <section class="seccion seccion-alterna" id="detalles">
-      <header class="seccion-header">
-        <img src="assets/decor/cinta-metrica.svg" class="seccion-icono" alt="">
-        <h2 id="detallesTitulo">Detalles de nacimiento</h2>
-        <p id="detallesTexto">Los números y datos que nunca queremos olvidar.</p>
-      </header>
-      <div class="grid-detalles" id="gridDetalles"></div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- 8. CARTITA PARA CUANDO SEAS GRANDE -->
-    <!-- ============================================================ -->
-    <section class="seccion" id="cartita">
-      <div class="cartita-decor" aria-hidden="true">
-        <img src="assets/decor/nube.svg" class="flot flot-1" alt="">
-        <img src="assets/decor/arcoiris.svg" class="flot flot-2" alt="">
+      <div class="hero-imagen-wrap">
+        <div class="hero-imagen" id="heroImagenContenedor"></div>
+        <img src="assets/decor/osito.svg" class="hero-osito" alt="">
       </div>
-      <div class="cartita-tarjeta">
-        <img src="assets/decor/sobre-carta.svg" class="cartita-icono" alt="">
-        <h2 id="cartitaTitulo">Cartita para cuando seas grande</h2>
-        <p class="cartita-texto" id="cartitaTexto"></p>
-        <img src="assets/decor/osito.svg" class="cartita-osito" alt="">
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ============================================================ -->
-    <!-- 9. FOTOS QUE PUEDEN ENVIARNOS -->
-    <!-- ============================================================ -->
-    <section class="seccion seccion-alterna" id="guia">
-      <header class="seccion-header">
-        <img src="assets/decor/mamadera.svg" class="seccion-icono" alt="">
-        <h2 id="guiaTitulo">Fotos que pueden enviarnos</h2>
-        <p id="guiaTexto">Ideas para sumar tus propias fotos a la historia.</p>
-      </header>
-      <div class="grid-guia" id="gridGuia"></div>
-    </section>
+  <!-- ============================================================ -->
+  <!-- NAVEGACIÓN -->
+  <!-- ============================================================ -->
+  <nav class="menu-secciones">
+    <a href="#nacimiento" class="menu-chip"><img src="assets/decor/sobre-carta.svg" alt=""><span>Nacimiento</span></a>
+    <a href="#historia" class="menu-chip"><img src="assets/decor/luna.svg" alt=""><span>Mi historia</span></a>
+    <a href="#newborn" class="menu-chip"><img src="assets/decor/camara.svg" alt=""><span>Sesión Newborn</span></a>
+    <a href="#cierre" class="menu-chip"><img src="assets/decor/corazon.svg" alt=""><span>Cierre</span></a>
+  </nav>
 
-    <!-- ============================================================ -->
-    <!-- 10. GALERÍA COMPLETA -->
-    <!-- ============================================================ -->
-    <section class="seccion" id="galeria">
-      <header class="seccion-header">
-        <img src="assets/decor/nube.svg" class="seccion-icono" alt="">
-        <h2 id="galeriaTitulo">Galería completa</h2>
-        <p id="galeriaTexto">Todos los recuerdos, juntos en un solo lugar.</p>
-      </header>
-      <div class="grid-galeria" id="gridGaleria"></div>
-    </section>
+  <!-- ============================================================ -->
+  <!-- 2. NACIMIENTO / CARTITA -->
+  <!-- ============================================================ -->
+  <section class="seccion seccion-alterna" id="nacimiento">
+    <div class="cartita-decor" aria-hidden="true">
+      <img src="assets/decor/nube.svg" class="flot flot-1" alt="">
+    </div>
+    <header class="seccion-header">
+      <img src="assets/decor/sobre-carta.svg" class="seccion-icono" alt="">
+      <h2 id="cartitaTitulo">El día que llegaste</h2>
+      <p id="cartitaSubtitulo">Hay días que cambian una vida para siempre.</p>
+    </header>
 
-    <!-- ============================================================ -->
-    <!-- 11. FINAL EMOCIONAL -->
-    <!-- ============================================================ -->
-    <section class="final" id="final">
-      <div class="final-decor" aria-hidden="true">
-        <img src="assets/decor/arcoiris.svg" class="flot flot-1" alt="">
-        <img src="assets/decor/luna.svg" class="flot flot-2" alt="">
-        <img src="assets/decor/estrella.svg" class="flot flot-3" alt="">
-        <img src="assets/decor/osito.svg" class="flot flot-4" alt="">
-      </div>
-      <img src="assets/decor/corazon.svg" class="final-icono" alt="">
-      <h2 id="finalTitulo">Siempre será un recuerdo hermoso</h2>
-      <p id="finalTexto">Gracias por dejarnos ser parte de tu historia.</p>
-      <a href="#" class="btn btn-primario" id="btnWhatsapp" target="_blank" rel="noopener">
-        <img src="assets/decor/corazon.svg" alt="">
-        <span id="finalBoton">Responder por WhatsApp</span>
-      </a>
-    </section>
+    <div class="cartita-tarjeta">
+      <div id="cartitaTexto" class="cartita-texto"></div>
+    </div>
 
-  </main>
+    <div class="grid-detalles" id="gridDetalles"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 3. MI HISTORIA -->
+  <!-- ============================================================ -->
+  <section class="seccion" id="historia">
+    <header class="seccion-header">
+      <img src="assets/decor/luna.svg" class="seccion-icono" alt="">
+      <h2>Mi historia</h2>
+      <p>Antes de conocerte, ya te estábamos esperando.</p>
+    </header>
+    <div class="carrusel" id="carruselHistoria"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 4. SESIÓN NEWBORN -->
+  <!-- ============================================================ -->
+  <section class="seccion seccion-alterna" id="newborn">
+    <header class="seccion-header">
+      <img src="assets/decor/camara.svg" class="seccion-icono" alt="">
+      <h2>Su historia, contada con amor</h2>
+      <p>Cada foto es un instante que ya es para siempre.</p>
+    </header>
+    <div class="carrusel carrusel-newborn" id="carruselNewborn"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 5. CIERRE FINAL -->
+  <!-- ============================================================ -->
+  <section class="final" id="cierre">
+    <div class="final-decor" aria-hidden="true">
+      <img src="assets/decor/arcoiris.svg" class="flot flot-1" alt="">
+      <img src="assets/decor/luna.svg" class="flot flot-2" alt="">
+      <img src="assets/decor/osito.svg" class="flot flot-3" alt="">
+    </div>
+    <img src="assets/decor/corazon.svg" class="final-icono" alt="">
+    <h2>Siempre será un recuerdo hermoso</h2>
+    <p>Gracias por dejarnos ser parte de tu historia.</p>
+    <a href="#" class="btn btn-primario" id="btnWhatsapp" target="_blank" rel="noopener">
+      <img src="assets/decor/corazon.svg" alt="">
+      <span>Responder por WhatsApp</span>
+    </a>
+  </section>
 
   <!-- ============================================================ -->
   <!-- FOOTER -->
@@ -211,7 +165,9 @@
     <p class="footer-creditos" id="footerCreditos">Realizado con amor por Filmarte Audiovisuales · Escuela Creativa Filmarte · Digital Carmelo</p>
   </footer>
 
-  <!-- Lightbox de galería -->
+  </main>
+
+  <!-- Lightbox de la sesión newborn -->
   <div class="lightbox" id="lightbox">
     <button class="lightbox-cerrar" id="lightboxCerrar" aria-label="Cerrar">&times;</button>
     <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Anterior">&#10094;</button>
