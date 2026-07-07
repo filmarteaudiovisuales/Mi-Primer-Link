@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Primer Link</title>
+  <meta name="description" content="Mi Primer Link — la primera mini app de su historia. Un recuerdo digital, tierno y premium para bebés recién nacidos." />
+  <link rel="icon" href="assets/decor/corazon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Decoración flotante de fondo (global) -->
+  <div class="decor-layer" aria-hidden="true" id="decorLayer"></div>
+
+  <!-- ============================================================ -->
+  <!-- 1. PANTALLA DE BIENVENIDA -->
+  <!-- ============================================================ -->
+  <section id="bienvenida" class="pantalla-bienvenida">
+    <div class="bienvenida-decor" aria-hidden="true">
+      <img src="assets/decor/nube.svg" class="flot flot-1" alt="">
+      <img src="assets/decor/arcoiris.svg" class="flot flot-2" alt="">
+      <img src="assets/decor/estrella.svg" class="flot flot-3" alt="">
+      <img src="assets/decor/osito.svg" class="flot flot-4" alt="">
+      <img src="assets/decor/luna.svg" class="flot flot-5" alt="">
+    </div>
+
+    <div class="tarjeta-bienvenida">
+      <span class="kicker">Mi Primer Link</span>
+      <h1 id="bienvenidaTitulo">Mi Primer Link</h1>
+      <p class="subtitulo" id="bienvenidaSubtitulo">La primera mini app de su historia.</p>
+      <p class="frase-marca" id="bienvenidaFrase">Lo tierno también puede vivir en un link.</p>
+
+      <button class="btn btn-primario" id="btnAbrirHistoria">
+        <img src="assets/decor/sobre-carta.svg" alt="">
+        <span>Abrir mi historia</span>
+      </button>
+
+      <button class="btn-musica-mini" id="btnMusicaBienvenida" type="button" aria-pressed="false">
+        <img src="assets/decor/estrella.svg" alt="">
+        <span id="txtMusicaBienvenida">Escuchar música</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Reproductor de música global -->
+  <audio id="audioMusica" preload="none" loop></audio>
+  <button class="btn-musica-flotante" id="btnMusicaFlotante" type="button" aria-pressed="false" aria-label="Reproducir o pausar música">
+    <span class="btn-musica-flotante-icono">
+      <img src="assets/decor/estrella.svg" alt="">
+    </span>
+    <span id="txtMusicaFlotante">Música</span>
+  </button>
+
+  <main id="appContenido" class="oculto">
+
+    <!-- ============================================================ -->
+    <!-- 2. HERO / PORTADA -->
+    <!-- ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero-decor" aria-hidden="true">
+        <img src="assets/decor/arcoiris.svg" class="flot flot-1" alt="">
+        <img src="assets/decor/nube.svg" class="flot flot-2" alt="">
+        <img src="assets/decor/estrella.svg" class="flot flot-3" alt="">
+        <img src="assets/decor/luna.svg" class="flot flot-4" alt="">
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-texto">
+          <span class="kicker" id="heroKicker">Mi Primer Link</span>
+          <h2 id="heroTitulo">Mi Primer Link</h2>
+          <p id="heroTexto">Un ratito de amor, guardado para siempre en un link.</p>
+          <div class="hero-botones">
+            <a href="#historia" class="btn btn-primario">
+              <img src="assets/decor/sobre-carta.svg" alt="">
+              <span>Abrir mi historia</span>
+            </a>
+            <button class="btn btn-secundario" id="btnMusicaHero" type="button">
+              <img src="assets/decor/estrella.svg" alt="">
+              <span id="txtMusicaHero">Escuchar música</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-imagen-wrap">
+          <div class="hero-imagen" id="heroImagenContenedor"></div>
+          <img src="assets/decor/osito.svg" class="hero-osito" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. MENÚ DE SECCIONES -->
+    <!-- ============================================================ -->
+    <nav class="menu-secciones" id="menuSecciones" aria-label="Secciones de la historia"></nav>
+
+    <!-- ============================================================ -->
+    <!-- 4. SU HISTORIA, CONTADA CON AMOR -->
+    <!-- ============================================================ -->
+    <section class="seccion" id="historia">
+      <header class="seccion-header">
+        <img src="assets/decor/corazon.svg" class="seccion-icono" alt="">
+        <h2 id="historiaTitulo">Su historia, contada con amor</h2>
+        <p id="historiaTexto">Cada foto es un instante que ya es para siempre.</p>
+      </header>
+      <div class="grid-destacadas" id="gridDestacadas"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. SESIÓN NEWBORN -->
+    <!-- ============================================================ -->
+    <section class="seccion seccion-alterna" id="newborn">
+      <header class="seccion-header">
+        <img src="assets/decor/camara.svg" class="seccion-icono" alt="">
+        <h2 id="newbornTitulo">Sesión Newborn</h2>
+        <p id="newbornTexto">Los primeros retratos profesionales de su vida.</p>
+      </header>
+      <div class="grid-fotos" id="gridNewborn"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. MOMENTOS DE CASA -->
+    <!-- ============================================================ -->
+    <section class="seccion" id="casa">
+      <header class="seccion-header">
+        <img src="assets/decor/casita.svg" class="seccion-icono" alt="">
+        <h2 id="casaTitulo">Momentos de casa</h2>
+        <p id="casaTexto">Los pequeños instantes del día a día, en familia.</p>
+      </header>
+      <div class="grid-fotos" id="gridCasa"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 7. DETALLES DE NACIMIENTO -->
+    <!-- ============================================================ -->
+    <section class="seccion seccion-alterna" id="detalles">
+      <header class="seccion-header">
+        <img src="assets/decor/cinta-metrica.svg" class="seccion-icono" alt="">
+        <h2 id="detallesTitulo">Detalles de nacimiento</h2>
+        <p id="detallesTexto">Los números y datos que nunca queremos olvidar.</p>
+      </header>
+      <div class="grid-detalles" id="gridDetalles"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 8. CARTITA PARA CUANDO SEAS GRANDE -->
+    <!-- ============================================================ -->
+    <section class="seccion" id="cartita">
+      <div class="cartita-decor" aria-hidden="true">
+        <img src="assets/decor/nube.svg" class="flot flot-1" alt="">
+        <img src="assets/decor/arcoiris.svg" class="flot flot-2" alt="">
+      </div>
+      <div class="cartita-tarjeta">
+        <img src="assets/decor/sobre-carta.svg" class="cartita-icono" alt="">
+        <h2 id="cartitaTitulo">Cartita para cuando seas grande</h2>
+        <p class="cartita-texto" id="cartitaTexto"></p>
+        <img src="assets/decor/osito.svg" class="cartita-osito" alt="">
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 9. FOTOS QUE PUEDEN ENVIARNOS -->
+    <!-- ============================================================ -->
+    <section class="seccion seccion-alterna" id="guia">
+      <header class="seccion-header">
+        <img src="assets/decor/mamadera.svg" class="seccion-icono" alt="">
+        <h2 id="guiaTitulo">Fotos que pueden enviarnos</h2>
+        <p id="guiaTexto">Ideas para sumar tus propias fotos a la historia.</p>
+      </header>
+      <div class="grid-guia" id="gridGuia"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 10. GALERÍA COMPLETA -->
+    <!-- ============================================================ -->
+    <section class="seccion" id="galeria">
+      <header class="seccion-header">
+        <img src="assets/decor/nube.svg" class="seccion-icono" alt="">
+        <h2 id="galeriaTitulo">Galería completa</h2>
+        <p id="galeriaTexto">Todos los recuerdos, juntos en un solo lugar.</p>
+      </header>
+      <div class="grid-galeria" id="gridGaleria"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 11. FINAL EMOCIONAL -->
+    <!-- ============================================================ -->
+    <section class="final" id="final">
+      <div class="final-decor" aria-hidden="true">
+        <img src="assets/decor/arcoiris.svg" class="flot flot-1" alt="">
+        <img src="assets/decor/luna.svg" class="flot flot-2" alt="">
+        <img src="assets/decor/estrella.svg" class="flot flot-3" alt="">
+        <img src="assets/decor/osito.svg" class="flot flot-4" alt="">
+      </div>
+      <img src="assets/decor/corazon.svg" class="final-icono" alt="">
+      <h2 id="finalTitulo">Siempre será un recuerdo hermoso</h2>
+      <p id="finalTexto">Gracias por dejarnos ser parte de tu historia.</p>
+      <a href="#" class="btn btn-primario" id="btnWhatsapp" target="_blank" rel="noopener">
+        <img src="assets/decor/corazon.svg" alt="">
+        <span id="finalBoton">Responder por WhatsApp</span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================================ -->
+  <footer class="footer">
+    <p class="footer-frase" id="footerFrase">Lo tierno también puede vivir en un link.</p>
+    <p class="footer-creditos" id="footerCreditos">Realizado con amor por Filmarte Audiovisuales · Escuela Creativa Filmarte · Digital Carmelo</p>
+  </footer>
+
+  <!-- Lightbox de galería -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-cerrar" id="lightboxCerrar" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Anterior">&#10094;</button>
+    <figure class="lightbox-figura">
+      <img id="lightboxImagen" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
