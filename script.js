@@ -1,8 +1,8 @@
 /* ============================================================
    MI PRIMER LINK — script.js
    Toda la lógica lee el contenido desde CONFIG (config.js).
-   Si falta una foto, nunca se muestra un error técnico: se
-   reemplaza por un placeholder premium.
+   Si falta una foto, se omite en silencio (o se esconde la
+   sección completa si queda vacía): nunca se muestra un error.
    ============================================================ */
 
 (function () {
@@ -38,121 +38,7 @@
     if (el && valor != null) el.textContent = valor;
   }
 
-  /* ---------------- Textos generales ---------------- */
-
-  function pintarTextos() {
-    const t = CONFIG.textos;
-    document.title = CONFIG.marca.nombre;
-
-    setTexto("bienvenidaTitulo", CONFIG.marca.nombre);
-    setTexto("bienvenidaSubtitulo", CONFIG.marca.subtitulo);
-    setTexto("bienvenidaFrase", CONFIG.marca.frase);
-    document.querySelector("#btnAbrirHistoria span").textContent = t.bienvenidaBoton;
-    setTexto("txtMusicaBienvenida", t.bienvenidaMusica);
-
-    setTexto("heroKicker", CONFIG.marca.nombre);
-    setTexto("heroTitulo", CONFIG.marca.nombre);
-    setTexto("heroTexto", t.heroTexto);
-    setTexto("txtMusicaHero", t.bienvenidaMusica);
-
-    setTexto("historiaTitulo", t.historiaTitulo);
-    setTexto("historiaTexto", t.historiaTexto);
-    setTexto("newbornTitulo", t.newbornTitulo);
-    setTexto("newbornTexto", t.newbornTexto);
-    setTexto("casaTitulo", t.casaTitulo);
-    setTexto("casaTexto", t.casaTexto);
-    setTexto("detallesTitulo", t.detallesTitulo);
-    setTexto("detallesTexto", t.detallesTexto);
-    setTexto("cartitaTitulo", t.cartitaTitulo);
-    setTexto("guiaTitulo", t.guiaTitulo);
-    setTexto("guiaTexto", t.guiaTexto);
-    setTexto("galeriaTitulo", t.galeriaTitulo);
-    setTexto("galeriaTexto", t.galeriaTexto);
-    setTexto("finalTitulo", t.finalTitulo);
-    setTexto("finalTexto", t.finalTexto);
-    setTexto("finalBoton", t.finalBoton);
-
-    setTexto("footerFrase", CONFIG.footer.frase);
-    setTexto("footerCreditos", CONFIG.footer.creditos);
-
-    setTexto("cartitaTexto", CONFIG.cartita.texto);
-
-    const wa = document.getElementById("btnWhatsapp");
-    const numero = (CONFIG.whatsapp || "").replace(/\D/g, "");
-    wa.href = `https://wa.me/${numero}?text=${encodeURIComponent(CONFIG.mensajeWhatsapp || "")}`;
-  }
-
-  /* ---------------- Menú de secciones ---------------- */
-
-  function pintarMenu() {
-    const nav = document.getElementById("menuSecciones");
-    CONFIG.menu.forEach((item) => {
-      const a = document.createElement("a");
-      a.className = "menu-chip";
-      a.href = item.ancla;
-      a.appendChild(icono(item.icono));
-      const span = document.createElement("span");
-      span.textContent = item.texto;
-      a.appendChild(span);
-      nav.appendChild(a);
-    });
-  }
-
-  /* ---------------- Detalles de nacimiento ---------------- */
-
-  function pintarDetalles() {
-    const grid = document.getElementById("gridDetalles");
-    CONFIG.detallesNacimiento.forEach((d) => {
-      const card = document.createElement("div");
-      card.className = "detalle-card";
-      card.appendChild(icono(d.icono));
-      const titulo = document.createElement("div");
-      titulo.className = "detalle-titulo";
-      titulo.textContent = d.titulo;
-      const valor = document.createElement("div");
-      valor.className = "detalle-valor";
-      valor.textContent = d.valor;
-      card.appendChild(titulo);
-      card.appendChild(valor);
-      grid.appendChild(card);
-    });
-  }
-
-  /* ---------------- Guía de fotos ---------------- */
-
-  function pintarGuia() {
-    const grid = document.getElementById("gridGuia");
-    CONFIG.guiaFotos.forEach((g) => {
-      const card = document.createElement("div");
-      card.className = "guia-card";
-      card.appendChild(icono(g.icono));
-      const h3 = document.createElement("h3");
-      h3.textContent = g.titulo;
-      const p = document.createElement("p");
-      p.textContent = g.texto;
-      card.appendChild(h3);
-      card.appendChild(p);
-      grid.appendChild(card);
-    });
-  }
-
-  /* ---------------- Hero ---------------- */
-
-  async function pintarHero() {
-    const cont = document.getElementById("heroImagenContenedor");
-    const src = CONFIG.textos.heroImagen;
-    const ok = await cargarImagen(src);
-    if (ok) {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = CONFIG.textos.heroImagenAlt || "";
-      cont.appendChild(img);
-    } else {
-      cont.appendChild(placeholderPremium("Foto principal pendiente", "osito.svg"));
-    }
-  }
-
-  function placeholderPremium(texto, ilustracion, subtexto) {
+  function placeholderPremium(texto, ilustracion) {
     const div = document.createElement("div");
     div.className = "placeholder-premium";
     div.appendChild(icono(ilustracion || "foto-placeholder.svg"));
@@ -160,18 +46,90 @@
     span.className = "titulo-ph";
     span.textContent = texto;
     div.appendChild(span);
-    if (subtexto) {
-      const sub = document.createElement("span");
-      sub.className = "sub-ph";
-      sub.textContent = subtexto;
-      div.appendChild(sub);
-    }
     return div;
   }
 
-  /* ---------------- Tarjetas de foto ---------------- */
+  /* ---------------- Textos generales ---------------- */
 
-  function crearFotoCard(item, onClickAbrir) {
+  function pintarTextos() {
+    document.title = CONFIG.producto;
+
+    setTexto("bienvenidaKicker", CONFIG.producto);
+    setTexto("bienvenidaTitulo", CONFIG.tituloPrincipal);
+    setTexto("bienvenidaSubtitulo", CONFIG.subtituloPrincipal);
+    setTexto("bienvenidaFrase", CONFIG.fraseMarca);
+
+    setTexto("heroKicker", CONFIG.producto);
+    setTexto("heroTitulo", CONFIG.tituloPrincipal);
+    setTexto("heroTexto", CONFIG.frasePrincipal);
+
+    setTexto("cartitaTitulo", CONFIG.cartita.titulo);
+    setTexto("cartitaSubtitulo", CONFIG.cartita.subtitulo);
+
+    const cartitaTexto = document.getElementById("cartitaTexto");
+    CONFIG.cartita.parrafos.forEach((parrafo) => {
+      const p = document.createElement("p");
+      p.textContent = parrafo;
+      cartitaTexto.appendChild(p);
+    });
+
+    setTexto("footerFrase", CONFIG.fraseMarca);
+    setTexto("footerCreditos", CONFIG.creditos);
+
+    const wa = document.getElementById("btnWhatsapp");
+    const numero = (CONFIG.numeroWhatsapp || "").replace(/\D/g, "");
+    wa.href = `https://wa.me/${numero}?text=${encodeURIComponent(CONFIG.mensajeWhatsapp || "")}`;
+  }
+
+  /* ---------------- Datos de nacimiento ---------------- */
+
+  function pintarDetalles() {
+    const grid = document.getElementById("gridDetalles");
+    const campos = [
+      { clave: "fecha", icono: "calendario.svg", titulo: "Fecha" },
+      { clave: "hora", icono: "reloj.svg", titulo: "Hora" },
+      { clave: "peso", icono: "balanza.svg", titulo: "Peso" },
+      { clave: "medida", icono: "cinta-metrica.svg", titulo: "Medida" },
+      { clave: "lugar", icono: "ubicacion.svg", titulo: "Lugar" },
+      { clave: "padrinos", icono: "corazon.svg", titulo: "Mis padrinos son" },
+    ];
+
+    campos.forEach((campo) => {
+      const valor = CONFIG.nacimiento[campo.clave];
+      if (!valor) return; // campo opcional vacío (ej. apodo): no se muestra
+      const card = document.createElement("div");
+      card.className = "detalle-card";
+      card.appendChild(icono(campo.icono));
+      const titulo = document.createElement("div");
+      titulo.className = "detalle-titulo";
+      titulo.textContent = campo.titulo;
+      const valorEl = document.createElement("div");
+      valorEl.className = "detalle-valor";
+      valorEl.textContent = valor;
+      card.appendChild(titulo);
+      card.appendChild(valorEl);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- Portada ---------------- */
+
+  async function pintarHero() {
+    const cont = document.getElementById("heroImagenContenedor");
+    const ok = await cargarImagen(CONFIG.fotoPortada);
+    if (ok) {
+      const img = document.createElement("img");
+      img.src = CONFIG.fotoPortada;
+      img.alt = CONFIG.nombreBebe || "";
+      cont.appendChild(img);
+    } else {
+      cont.appendChild(placeholderPremium("Foto principal pendiente", "osito.svg"));
+    }
+  }
+
+  /* ---------------- Carruseles de fotos ---------------- */
+
+  function crearTarjetaCarrusel(item, onClick) {
     const card = document.createElement("div");
     card.className = "foto-card";
     const media = document.createElement("div");
@@ -201,83 +159,36 @@
       card.appendChild(caption);
     }
 
-    if (onClickAbrir) {
-      card.addEventListener("click", onClickAbrir);
+    if (onClick) card.addEventListener("click", onClick);
+    return card;
+  }
+
+  async function pintarCarruselHistoria() {
+    const seccion = document.getElementById("historia");
+    const cont = document.getElementById("carruselHistoria");
+    const disponibles = await filtrarDisponibles(CONFIG.fotosHistoria || []);
+
+    if (!disponibles.length) {
+      seccion.style.display = "none";
+      return;
     }
-    return card;
+
+    disponibles.forEach((item) => cont.appendChild(crearTarjetaCarrusel(item)));
   }
 
-  function crearFotoCardConPlaceholder(item) {
-    const card = document.createElement("div");
-    card.className = "foto-card";
-    const media = document.createElement("div");
-    media.className = "foto-media";
-    card.appendChild(media);
+  /* ---------------- Sesión newborn + lightbox ---------------- */
 
-    const caption = document.createElement("div");
-    caption.className = "foto-caption";
-    const tit = document.createElement("div");
-    tit.className = "foto-titulo";
-    tit.textContent = item.titulo || "";
-    caption.appendChild(tit);
-    card.appendChild(caption);
+  let fotosNewborn = [];
+  let indiceActual = 0;
 
-    const img = new Image();
-    img.onload = () => {
-      const real = document.createElement("img");
-      real.loading = "lazy";
-      real.alt = item.titulo || "";
-      real.src = item.src;
-      media.innerHTML = "";
-      media.appendChild(real);
-      if (item.frase) {
-        const fr = document.createElement("div");
-        fr.className = "foto-frase";
-        fr.textContent = item.frase;
-        caption.appendChild(fr);
-      }
-      card.addEventListener("click", () => abrirLightboxPorSrc(item.src));
-    };
-    img.onerror = () => {
-      card.classList.add("es-placeholder");
-      media.appendChild(placeholderPremium("Acá va una foto especial", "foto-placeholder.svg"));
-    };
-    img.src = item.src;
-
-    return card;
-  }
-
-  function tarjetaVacia(titulo, texto, ilustracion) {
-    const div = document.createElement("div");
-    div.className = "tarjeta-vacia";
-    div.appendChild(icono(ilustracion || "sobre-carta.svg"));
-    const h3 = document.createElement("h3");
-    h3.textContent = titulo;
-    const p = document.createElement("p");
-    p.textContent = texto;
-    div.appendChild(h3);
-    div.appendChild(p);
-    return div;
-  }
-
-  /* ---------------- Galería / Lightbox ---------------- */
-
-  let galeriaFotos = [];
-  let galeriaIndiceActual = 0;
-
-  function abrirLightboxPorIndice(i) {
-    if (!galeriaFotos.length) return;
-    galeriaIndiceActual = ((i % galeriaFotos.length) + galeriaFotos.length) % galeriaFotos.length;
-    const item = galeriaFotos[galeriaIndiceActual];
+  function abrirLightbox(i) {
+    if (!fotosNewborn.length) return;
+    indiceActual = ((i % fotosNewborn.length) + fotosNewborn.length) % fotosNewborn.length;
+    const item = fotosNewborn[indiceActual];
     document.getElementById("lightboxImagen").src = item.src;
     document.getElementById("lightboxImagen").alt = item.titulo || "";
     document.getElementById("lightboxCaption").textContent = [item.titulo, item.frase].filter(Boolean).join(" — ");
     document.getElementById("lightbox").classList.add("abierto");
-  }
-
-  function abrirLightboxPorSrc(src) {
-    const i = galeriaFotos.findIndex((f) => f.src === src);
-    if (i >= 0) abrirLightboxPorIndice(i);
   }
 
   function cerrarLightbox() {
@@ -289,83 +200,28 @@
     document.getElementById("lightbox").addEventListener("click", (e) => {
       if (e.target.id === "lightbox") cerrarLightbox();
     });
-    document.getElementById("lightboxPrev").addEventListener("click", () => abrirLightboxPorIndice(galeriaIndiceActual - 1));
-    document.getElementById("lightboxNext").addEventListener("click", () => abrirLightboxPorIndice(galeriaIndiceActual + 1));
+    document.getElementById("lightboxPrev").addEventListener("click", () => abrirLightbox(indiceActual - 1));
+    document.getElementById("lightboxNext").addEventListener("click", () => abrirLightbox(indiceActual + 1));
     document.addEventListener("keydown", (e) => {
       if (!document.getElementById("lightbox").classList.contains("abierto")) return;
       if (e.key === "Escape") cerrarLightbox();
-      if (e.key === "ArrowLeft") abrirLightboxPorIndice(galeriaIndiceActual - 1);
-      if (e.key === "ArrowRight") abrirLightboxPorIndice(galeriaIndiceActual + 1);
+      if (e.key === "ArrowLeft") abrirLightbox(indiceActual - 1);
+      if (e.key === "ArrowRight") abrirLightbox(indiceActual + 1);
     });
   }
 
-  /* ---------------- Secciones de fotos ---------------- */
+  async function pintarCarruselNewborn() {
+    const seccion = document.getElementById("newborn");
+    const cont = document.getElementById("carruselNewborn");
+    fotosNewborn = await filtrarDisponibles(CONFIG.fotosProfesionales || []);
 
-  async function pintarSeccionFotos(lista, gridId, vacioTitulo, vacioTexto, vacioIcono) {
-    const grid = document.getElementById(gridId);
-    const disponibles = await filtrarDisponibles(lista);
-
-    if (!disponibles.length) {
-      grid.appendChild(tarjetaVacia(vacioTitulo, vacioTexto, vacioIcono));
-      return [];
-    }
-
-    disponibles.forEach((item) => {
-      const card = crearFotoCard(item, () => abrirLightboxPorSrc(item.src));
-      grid.appendChild(card);
-    });
-
-    return disponibles;
-  }
-
-  function pintarDestacadas(combinadas) {
-    const grid = document.getElementById("gridDestacadas");
-    const slots = combinadas.slice(0, 6);
-    if (!slots.length) {
-      grid.appendChild(tarjetaVacia(
-        "Su historia se irá completando",
-        "A medida que se sumen fotos, esta sección va a mostrar los momentos más especiales.",
-        "corazon.svg"
-      ));
+    if (!fotosNewborn.length) {
+      seccion.style.display = "none";
       return;
     }
-    slots.forEach((item) => grid.appendChild(crearFotoCardConPlaceholder(item)));
-  }
 
-  async function pintarFotos() {
-    const combinadas = [...CONFIG.fotosFotografo, ...CONFIG.fotosFamilia];
-    pintarDestacadas(combinadas);
-
-    const [newbornOk, casaOk] = await Promise.all([
-      pintarSeccionFotos(
-        CONFIG.fotosFotografo,
-        "gridNewborn",
-        CONFIG.textos.newbornVacioTitulo,
-        CONFIG.textos.newbornVacioTexto,
-        "camara.svg"
-      ),
-      pintarSeccionFotos(
-        CONFIG.fotosFamilia,
-        "gridCasa",
-        CONFIG.textos.casaVacioTitulo,
-        CONFIG.textos.casaVacioTexto,
-        "casita.svg"
-      ),
-    ]);
-
-    galeriaFotos = [...newbornOk, ...casaOk];
-    const gridGaleria = document.getElementById("gridGaleria");
-    if (!galeriaFotos.length) {
-      gridGaleria.appendChild(tarjetaVacia(
-        CONFIG.textos.galeriaVaciaTitulo,
-        "Muy pronto este espacio se va a llenar de recuerdos.",
-        "nube.svg"
-      ));
-      return;
-    }
-    galeriaFotos.forEach((item, i) => {
-      const card = crearFotoCard(item, () => abrirLightboxPorIndice(i));
-      gridGaleria.appendChild(card);
+    fotosNewborn.forEach((item, i) => {
+      cont.appendChild(crearTarjetaCarrusel(item, () => abrirLightbox(i)));
     });
   }
 
@@ -375,9 +231,9 @@
 
   function actualizarBotonesMusica() {
     const texto = sonando ? "Pausar música" : "Escuchar música";
-    document.getElementById("txtMusicaBienvenida").textContent = texto;
-    document.getElementById("txtMusicaHero").textContent = texto;
-    document.querySelectorAll("#btnMusicaBienvenida, #btnMusicaHero, #btnMusicaFlotante").forEach((b) => {
+    setTexto("txtMusicaHero", texto);
+    setTexto("txtMusicaBienvenida", texto);
+    document.querySelectorAll("#btnMusicaHero, #btnMusicaBienvenida, #btnMusicaFlotante").forEach((b) => {
       b.setAttribute("aria-pressed", String(sonando));
     });
     document.getElementById("btnMusicaFlotante").classList.toggle("sonando", sonando);
@@ -405,13 +261,13 @@
 
   function configurarMusica() {
     const audio = document.getElementById("audioMusica");
-    audio.src = CONFIG.musica.archivo;
-    ["btnMusicaBienvenida", "btnMusicaHero", "btnMusicaFlotante"].forEach((id) => {
+    audio.src = CONFIG.rutaMusica;
+    ["btnMusicaHero", "btnMusicaBienvenida", "btnMusicaFlotante"].forEach((id) => {
       document.getElementById(id).addEventListener("click", alternarMusica);
     });
   }
 
-  /* ---------------- Bienvenida ---------------- */
+  /* ---------------- Pantalla de bienvenida ---------------- */
 
   function configurarBienvenida() {
     document.getElementById("btnAbrirHistoria").addEventListener("click", () => {
@@ -425,13 +281,12 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     pintarTextos();
-    pintarMenu();
     pintarDetalles();
-    pintarGuia();
     configurarLightbox();
     configurarMusica();
     configurarBienvenida();
     pintarHero();
-    pintarFotos();
+    pintarCarruselHistoria();
+    pintarCarruselNewborn();
   });
 })();
